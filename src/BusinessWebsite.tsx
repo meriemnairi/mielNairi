@@ -45,7 +45,7 @@ body{ margin:0; }
 .links a{ padding-block:6px; background:linear-gradient(var(--orange),var(--orange)) bottom/0 3px no-repeat; transition:background-size .25s; }
 .links a:hover{ background-size:100% 3px; }
 .lang{ display:flex; background:#fff; border:1px solid rgba(123,74,16,.18); border-radius:999px; padding:3px; }
-.lang button{ border:0; background:none; font:inherit; font-size:.76rem; font-weight:700; padding:5px 11px; border-radius:999px; cursor:pointer; color:var(--brown); }
+.lang button{ width:88px; height:30px; display:inline-flex; align-items:center; justify-content:center; border:0; background:none; font:inherit; font-size:.76rem; font-weight:700; padding:5px 11px; border-radius:999px; cursor:pointer; color:var(--brown); }
 .lang button.on{ background:var(--brown); color:#fff; }
 
 /* hero */
@@ -69,7 +69,12 @@ body{ margin:0; }
 .hero .variety{ font-size:clamp(1.3rem,2.3vw,1.8rem); color:var(--orange); font-weight:400; margin:6px 0 0; font-family:var(--display); }
 .hero .variety b{ font-weight:700; }
 .hero p.lead{ max-width:520px; font-size:1.08rem; margin:18px 0 0; color:#4b4450; }
-.row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.row{ display:flex; flex-wrap:nowrap; align-items:center; gap:12px; margin-top:26px; }
+.row > .btn{ width:240px; min-width:240px; height:52px; min-height:52px; line-height:1; box-sizing:border-box; flex:0 0 240px; justify-content:center; }
+@media (max-width:960px){
+  .row{ flex-wrap:nowrap; }
+  .row > .btn{ width:calc((100% - 12px)/2); min-width:0; flex-basis:calc((100% - 12px)/2); padding-inline:10px; }
+}
 .btn{ display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 24px; border-radius:999px; font-weight:700; border:2px solid var(--brown); transition:transform .2s, box-shadow .2s; cursor:pointer; }
 .btn:hover{ transform:translateY(-3px); box-shadow:0 8px 0 rgba(123,74,16,.18); }
 .btn.fill{ background:var(--orange); border-color:var(--orange); color:#fff; box-shadow:0 6px 0 var(--amber-d); }
@@ -119,6 +124,7 @@ body{ margin:0; }
 .prod{ background:#fff; border-radius:30px 30px 30px 8px; padding:26px 24px 24px; border:2px solid rgba(123,74,16,.12); position:relative; display:flex; flex-direction:column; transition:transform .25s, border-color .25s; }
 .prod:hover{ transform:translateY(-6px) rotate(-.6deg); border-color:var(--orange); }
 .tag{ position:absolute; top:-14px; inset-inline-start:22px; background:var(--brown); color:#fff; font-weight:700; font-size:.8rem; padding:5px 14px; border-radius:999px; z-index:2; }
+.price-badge{ position:absolute; top:-14px; inset-inline-end:22px; background:var(--orange); color:#fff; font-weight:800; font-size:.9rem; line-height:1; padding:9px 14px; border-radius:999px; border:2px solid #fff; box-shadow:0 5px 12px rgba(74,43,8,.16); z-index:3; }
 .prod h3{ margin:0; font-family:var(--display); font-size:1.6rem; color:var(--brown); line-height:1.3; font-weight:400; }
 .mn[dir="rtl"] .prod h3{ font-size:1.7rem; font-weight:900; }
 .prod p{ margin:10px 0 14px; color:#4b4450; }
@@ -255,10 +261,11 @@ const products = [
       name: "Miel d'Oranger",
       tag: "Notre signature",
       about:
-        "Récolté pendant la floraison des orangers du Cap Bon et du Sahel. C'est un miel clair, doux et très parfumé, le plus délicat de notre gamme.",
+        "Miel clair et doux, récolté lors de la floraison des orangers du Sahel.",
       taste: "Floral, agrumes",
       texture: "Fluide, ambrée claire",
       pair: "Thé, lait chaud, yaourt",
+      price: "Prix",
       benefits: [
         "Traditionnellement apprécié le soir pour la détente",
         "Doux pour la gorge, dans une tisane tiède",
@@ -273,6 +280,7 @@ const products = [
       taste: "زهري، حمضيات",
       texture: "سائل، كهرماني فاتح",
       pair: "الشاي، الحليب الدافئ، الياغورت",
+      price: "السعر",
       benefits: [
         "يُستعمل تقليدياً في المساء للاسترخاء",
         "لطيف على الحلق مع مشروب دافئ",
@@ -287,10 +295,11 @@ const products = [
       name: "Miel d'Eucalyptus",
       tag: "Parfait pour l'hiver",
       about:
-        "Un miel foncé au caractère affirmé, avec une légère note mentholée qui rappelle la feuille d'eucalyptus. Il se reconnaît à sa couleur ambre profond.",
+        "Miel foncé et corsé, avec une légère note mentholée d'eucalyptus.",
       taste: "Corsé, légèrement mentholé",
       texture: "Épaisse, brun foncé",
       pair: "Tisane, citron chaud, cuillère",
+      price: "Prix",
       benefits: [
         "Réputé pour apaiser la gorge en saison froide",
         "Apprécié pour le confort respiratoire",
@@ -301,10 +310,11 @@ const products = [
       name: "عسل الكاليبتوس",
       tag: "مثالي للشتاء",
       about:
-        "عسل داكن بشخصية قوية ونفحة منعشة تذكّر بورق الكاليبتوس، ويتميز بلونه العنبري العميق.",
+        "عسل داكن وقوي بنفحة منعشة خفيفة تشبه الكاليبتوس.",
       taste: "قوي، منعش قليلاً",
       texture: "كثيف، بني داكن",
       pair: "الأعشاب، الليمون الدافئ، بالملعقة",
+      price: "السعر",
       benefits: [
         "معروف بتهدئة الحلق في الأجواء الباردة",
         "يُستعمل تقليدياً لراحة التنفس",
@@ -319,10 +329,11 @@ const products = [
       name: "Miel de thym et fleurs de montagne",
       tag: "Le plus aromatique",
       about:
-        "Butiné sur le thym et les fleurs sauvages de montagne. Un miel ambré, riche en arômes d'herbes, au goût profond et authentique.",
+        "Miel ambré au goût aromatique, butiné sur le thym et les fleurs de montagne.",
       taste: "Aromatique, herbacé",
       texture: "Mi-épaisse, ambre cuivré",
       pair: "Fromage, tartines, infusion",
+      price: "Prix",
       benefits: [
         "Le thym est traditionnellement digestif et tonique",
         "Apprécié pour donner un coup de fouet en hiver",
@@ -333,10 +344,11 @@ const products = [
       name: "عسل الزعتر وأزهار الجبل",
       tag: "الأكثر عطراً",
       about:
-        "تجنيه النحل من الزعتر والأزهار البرية الجبلية. عسل عنبري غني برائحة الأعشاب وطعمه عميق وأصيل.",
+        "عسل عنبري عطري، يُجنى من الزعتر والأزهار البرية في الجبال.",
       taste: "عطري، عشبي",
       texture: "متوسط الكثافة، نحاسي",
       pair: "الجبن، الخبز، الأعشاب",
+      price: "السعر",
       benefits: [
         "الزعتر معروف تقليدياً بتحسين الهضم والتنشيط",
         "مفيد لمنح الدفء والنشاط في الشتاء",
@@ -358,7 +370,7 @@ const T: Record<Language, any> = {
     eyebrow: "Fait à Chebba, Mahdia",
     variety: "Miel d'Oranger",
     lead: "Du miel tunisien doux et parfumé, préparé en petite quantité. Choisissez votre pot et commandez directement par WhatsApp : nous vous répondons personnellement.",
-    order: "Commander sur WhatsApp",
+    order: "Commander",
     insta: "Notre Instagram",
     hours: "Lundi au samedi, 9h à 18h",
     pills: [
@@ -372,6 +384,7 @@ const T: Record<Language, any> = {
     taste: "Goût",
     texture: "Texture",
     pair: "Idéal avec",
+    price: "Prix",
     buy: "Commander",
     benefitsT: "Bienfaits traditionnels",
     disclaimer:
@@ -430,7 +443,6 @@ const T: Record<Language, any> = {
         "Conservation",
         "À température ambiante, à l'abri de la lumière, pot bien fermé. Pas besoin de réfrigérateur.",
       ],
-      ["Moins d'un an", "Ne donnez pas de miel aux bébés de moins de 12 mois."],
     ],
     fTitle: "Questions fréquentes",
     faq: [
@@ -476,7 +488,7 @@ const T: Record<Language, any> = {
     eyebrow: "صُنع في الشبة، المهدية",
     variety: "عسل البرتقال",
     lead: "عسل تونسي ناعم وعطِر، نحضّره بكميات صغيرة. اختر البرطمان الذي يعجبك واطلب مباشرة عبر واتساب، وسنرد عليك شخصياً.",
-    order: "اطلب عبر واتساب",
+    order: "اطلب",
     insta: "صفحتنا على إنستغرام",
     hours: "من الاثنين إلى السبت، 9:00 إلى 18:00",
     pills: ["طبيعي 100%", "بدون إضافات", "من تونس", "توصيل بعناية"],
@@ -485,6 +497,7 @@ const T: Record<Language, any> = {
     taste: "الطعم",
     texture: "القوام",
     pair: "مناسب مع",
+    price: "السعر",
     buy: "اطلب",
     benefitsT: "الفوائد التقليدية",
     disclaimer:
@@ -504,7 +517,7 @@ const T: Record<Language, any> = {
     ],
     aTitle: "عسل من أرضنا",
     aText:
-      "عسل النعيري علامة حرفية صغيرة من الشبة بالمهدية. فكرتنا بسيطة: عسل تونسي بطعم صريح دون أي تحويل، يصلك مغلفاً بعناية.",
+      "عسل النعيري علامة حرفية صغيرة من الشابة بالمهدية. فكرتنا بسيطة: عسل تونسي بطعم صريح دون أي تحويل، يصلك مغلفاً بعناية.",
     aPoints: [
       "عسل برتقال وكاليبتوس وزعتر، نختاره بأنفسنا",
       "بدون إضافات أو سكر مضاف",
@@ -529,13 +542,12 @@ const T: Record<Language, any> = {
         "الحفظ",
         "في حرارة الغرفة بعيداً عن الضوء مع إغلاق البرطمان جيداً. لا حاجة للثلاجة.",
       ],
-      ["الرضّع", "لا يُعطى العسل للأطفال دون 12 شهراً."],
     ],
     fTitle: "أسئلة شائعة",
     faq: [
       [
         "كيف أطلب؟",
-        "راسلنا على واتساب +216 24 402 312 مع ذكر النوع والكمية ومدينتك.",
+        "راسلنا على واتساب \u2066+216 24 402 312\u2069 مع ذكر النوع والكمية ومدينتك.",
       ],
       [
         "هل توصلون إلى كل تونس؟",
@@ -736,6 +748,7 @@ const BusinessWebsite = () => {
 
   useEffect(() => {
     const els = document.querySelectorAll(".mn .reveal");
+    els.forEach((el) => el.classList.remove("in"));
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -748,7 +761,7 @@ const BusinessWebsite = () => {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [lang]);
 
   let hexIndex = 0;
   const hexRow = (n: number) => (
@@ -851,7 +864,7 @@ const BusinessWebsite = () => {
               <p className="lead">{t.lead}</p>
               <div className="row">
                 <a
-                  className="btn fill"
+                  className="btn line"
                   href={wa(t.msgGen)}
                   target="_blank"
                   rel="noreferrer"
@@ -867,7 +880,7 @@ const BusinessWebsite = () => {
                   <Icon n="insta" /> {t.insta}
                 </a>
               </div>
-              <div className="facts">
+              {/* <div className="facts">
                 <a href="tel:+21697364230">
                   <span>
                     <span className="ic">
@@ -888,7 +901,7 @@ const BusinessWebsite = () => {
                   </span>{" "}
                   {t.hours}
                 </span>
-              </div>
+              </div> */}
             </div>
 
             <div className="comb-stage" aria-hidden="true">
@@ -932,11 +945,12 @@ const BusinessWebsite = () => {
                 return (
                   <article key={p.id} className="prod reveal">
                     <span className="tag">{c.tag}</span>
+                    <span className="price-badge">60 DT/kg</span>
                     <img
                       className="photo"
                       src={p.img}
                       alt={c.name}
-                      loading="lazy"
+                      loading="eager"
                     />
                     <h3>{c.name}</h3>
                     <p className="about">{c.about}</p>
@@ -1018,7 +1032,7 @@ const BusinessWebsite = () => {
                 <img src="/bee2.png" alt="" />
               </div> */}
               <div className="gallery reveal">
-                <img src="/Miels.png" alt={t.gAlt} loading="lazy" />
+                <img src="/Miels.webp" alt={t.gAlt} loading="lazy" />
               </div>
               <div className="reveal">
                 <h2>{t.aTitle}</h2>
@@ -1120,7 +1134,7 @@ const BusinessWebsite = () => {
               <h4>{t.cTitle}</h4>
               <div className="fcol">
                 <a href="tel:+21697364230">
-                  <Icon n="phone" /> 97 364 230
+                  <Icon n="phone" /> <bdi dir="ltr">97 364 230</bdi>
                 </a>
                 <a href={wa(t.msgGen)} target="_blank" rel="noreferrer">
                   <Icon n="wa" /> WhatsApp
